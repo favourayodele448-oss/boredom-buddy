@@ -2,12 +2,175 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Boredom Buddy</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boredom Buddy 💗</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #fff0f7, #eee6ff);
+  color: #493653;
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  padding: 30px 15px 20px;
+}
+
+header h1 {
+  font-size: 32px;
+  color: #d66ca9;
+  margin-bottom: 8px;
+}
+
+header p {
+  color: #806b91;
+}
+
+.container {
+  padding: 15px;
+  max-width: 500px;
+  margin: auto;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 5px 18px #d9b9e533;
+}
+
+h2 {
+  color: #bd75b0;
+  font-size: 19px;
+}
+
+button {
+  border: none;
+  border-radius: 14px;
+  padding: 13px 18px;
+  background: #e9b3d6;
+  color: #493653;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 5px 3px;
+}
+
+button:hover {
+  background: #d99bc7;
+}
+
+.result {
+  background: #faf1ff;
+  padding: 16px;
+  border-radius: 15px;
+  margin-top: 15px;
+  text-align: center;
+  min-height: 55px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #947e9c;
+  font-size: 13px;
+}
+</style>
 </head>
+
 <body>
-  <h1>Welcome to Boredom Buddy! 💗</h1>
-  <p>Your little corner of fun.</p>
+
+<header>
+  <h1>🎀 Boredom Buddy</h1>
+  <p>Your little corner of fun and happiness 💗</p>
+</header>
+
+<main class="container">
+
+  <section class="card">
+    <h2>Welcome, bestie! 🌷</h2>
+    <p>Feeling bored? Don't worry. Let's find something fun to do!</p>
+    <button onclick="showActivity()">Let's have fun ✨</button>
+    <div class="result" id="activity">
+      Your next adventure starts here!
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>How are you feeling today? 🥰</h2>
+    <button onclick="chooseMood('Happy 😊')">Happy</button>
+    <button onclick="chooseMood('Bored 😩')">Bored</button>
+    <button onclick="chooseMood('Sad 🥺')">Sad</button>
+    <button onclick="chooseMood('Tired 😴')">Tired</button>
+    <button onclick="chooseMood('Excited 🤩')">Excited</button>
+    <div class="result" id="mood">
+      Choose your mood!
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Would You Rather? 💜</h2>
+    <p id="question">Would you rather travel to Korea or Japan?</p>
+    <button onclick="nextQuestion()">Next question ➜</button>
+  </section>
+
+  <section class="card">
+    <h2>Daily little reminder 🌸</h2>
+    <div class="result">
+      You are doing better than you think. Keep shining! 💗
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Made with 💗 by Boredom Buddy
+</footer>
+
+<script>
+const activities = [
+  "Dance to your favourite song 💃",
+  "Watch a funny movie 🍿",
+  "Learn five new words 📚",
+  "Take some cute pictures 📸",
+  "Try a new hairstyle 🎀",
+  "Listen to your favourite music 🎧",
+  "Write down three happy memories 🌷",
+  "Do a little stretching 🧘"
+];
+
+const questions = [
+  "Would you rather travel to Korea or Japan? 🇰🇷",
+  "Would you rather have unlimited clothes or unlimited food? 👗",
+  "Would you rather meet your favourite celebrity or travel the world? 🌍",
+  "Would you rather live by the beach or in a big city? 🏙️",
+  "Would you rather have free shopping or free vacations? 🛍️"
+];
+
+function showActivity() {
+  const random = Math.floor(Math.random() * activities.length);
+  document.getElementById("activity").textContent = activities[random];
+}
+
+function chooseMood(mood) {
+  document.getElementById("mood").textContent =
+    "You're feeling " + mood + ". Sending you hugs! 💗";
+}
+
+function nextQuestion() {
+  const random = Math.floor(Math.random() * questions.length);
+  document.getElementById("question").textContent = questions[random];
+}
+</script>
+
 </body>
 </html>
